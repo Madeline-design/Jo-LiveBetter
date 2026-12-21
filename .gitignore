@@ -26,8 +26,3 @@ tmp/
 node_modules/
 dist/
 build/
-
-# 本地宣发物料（不开源）
-口播脚本.md
-小红书文案.md
-高性价比人生指南-网页版.mp4
