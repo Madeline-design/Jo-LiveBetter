@@ -9,7 +9,15 @@
 <https://madeline-design.github.io/Jo-LiveBetter/>
 
 
-![阅读界面](assets/screenshot-reader.png)
+## 界面截图
+
+| 翻阅书本 | 检索筛选 |
+| --- | --- |
+| ![阅读界面](assets/screenshot-reader.png) | ![检索筛选](assets/screenshot-search.png) |
+
+| 封面 | 手机端 |
+| --- | --- |
+| ![封面](assets/screenshot-cover.png) | ![手机端](assets/screenshot-mobile.png) |
 
 ---
 
