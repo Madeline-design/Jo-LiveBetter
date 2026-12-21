@@ -122,6 +122,9 @@ python3 -m http.server 8000
 ├── data.js         # 内容数据（690 条建议 + 34 章），由 data.json 生成
 ├── cover.png       # 封面图
 ├── parse.py        # EPUB → data.json 的解析脚本
+├── favicon.svg     # 网站图标（矢量）
+├── favicon.png     # 网站图标（位图兼容）
+├── og-cover.png    # 社交分享卡片 1200×630
 ├── assets/         # README 配图
 │
 └── 宣发物料（可选）
@@ -134,6 +137,15 @@ python3 -m http.server 8000
 ```
 
 `app.js` 与 `enhance.js` 的分工：前者是阅读与检索的主体，后者通过 `window.__book` / `window.Enhance` 两个接口挂载增强功能，两者互不侵入。
+
+### 分享与图标
+
+页面已内置 Open Graph / Twitter Card 标签与站点图标，链接分享到社交平台时会自动带预览图：
+
+- 分享卡片图：`og-cover.png`（1200×630）
+- 站点图标：`favicon.svg`（矢量）/ `favicon.png`
+
+如果部署到自己的域名，记得把 `index.html` 里 `og:image` 和 `og:url` 的地址改成你自己的。
 
 ### 演示视频
 
