@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 临时文件
+*.log
+tmp/
+.temp/
+
+# 本地开发产物
+node_modules/
+dist/
+build/
+
+# 本地宣发物料（不开源）
+口播脚本.md
+小红书文案.md
+高性价比人生指南-网页版.mp4

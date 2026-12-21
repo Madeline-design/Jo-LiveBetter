@@ -1,0 +1,68 @@
+本项目（高性价比人生指南 · 可翻阅阅读版）包含两部分内容，许可不同：
+
+================================================================================
+一、正文内容 —— CC BY 4.0
+================================================================================
+
+data.js / data.json 中的全部建议正文，来自：
+
+    《高性价比人生指南》
+    作者：刘宇航
+    上游仓库：https://github.com/eternity4719/HowToLiveBetter
+    许可：Creative Commons Attribution 4.0 International (CC BY 4.0)
+    许可全文：https://creativecommons.org/licenses/by/4.0/
+    版权声明（引自 EPUB 元数据）：CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）
+
+你可以转载、改编、商用，但必须做到以下三件事：
+
+1. 写明出处
+   「高性价比人生指南」，作者刘宇航，附上仓库链接
+   https://github.com/eternity4719/HowToLiveBetter
+   （网站、App、小程序在关于页或页脚写一次即可，不必每页都写。）
+
+2. 附上许可证链接
+   https://creativecommons.org/licenses/by/4.0/
+
+3. 标明是否修改
+   本项目对正文做了网页化改编，包括：重新排版为沉浸式阅读与检索两种视图、
+   将条目拆分为结构化字段（成本 / 说人话 / 收益 / 证据等级 / 来源 / 备注）、
+   增加划线、点赞、收藏、备注等标注能力。
+   正文同步自上游 2026-10-13 版本。
+
+   提示：书中的法条、补贴标准和截止日期经常更新，建议同时写上你同步的是
+   哪一天的版本。真去办事、看病、打官司时，以当地部门、医生和律师的说法为准。
+
+================================================================================
+二、本项目代码 —— MIT License
+================================================================================
+
+以下文件由本项目作者编写，采用 MIT 许可：
+
+    index.html
+    style.css
+    app.js
+    enhance.js
+    parse.py
+    README.md
+
+MIT License
+
+Copyright (c) 2026 高性价比人生指南 · 可翻阅阅读版 贡献者
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
