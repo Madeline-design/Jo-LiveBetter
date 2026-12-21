@@ -183,7 +183,11 @@ button{cursor:pointer}
 .topstat{font-size:12px;color:var(--ink-3);white-space:nowrap;padding-left:8px;border-left:1px solid var(--line)}
 
 /* ============ 视图容器 ============ */
-.view{height:calc(100vh - 64px - 52px)}
+.view{height:calc(100vh - 64px);margin-bottom:0}
+/* 页脚参与文档流，视图区自动收缩，二者不再重叠 */
+body{display:flex;flex-direction:column;min-height:100vh}
+body > .view{flex:1 1 auto;min-height:0}
+body > .license-foot{flex:none}
 .view-book{display:block;background:var(--read-bg)}
 
 /* ============ 沉浸式阅读器（Apple Books 风格） ============ */
@@ -410,7 +414,13 @@ button{cursor:pointer}
 .result-meta{display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--ink-2);margin-bottom:16px;flex-wrap:wrap}
 .result-meta b{color:var(--brand);font-size:15px}
 .active-filters{display:flex;gap:6px;flex-wrap:wrap}
-.af-tag{background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600}
+.af-tag{
+  background:var(--brand-soft);color:var(--brand);border-radius:6px;
+  padding:3px 8px;font-size:11px;font-weight:600;
+  cursor:pointer;user-select:none;transition:.15s;
+}
+.af-tag:hover{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(59,91,219,.28)}
+.af-tag:active{transform:scale(.96)}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px}
 .card{
@@ -473,7 +483,7 @@ button{cursor:pointer}
   .brand-text em{display:none}
   .brand-text strong{font-size:14px}
   .tab{padding:7px 10px;font-size:12px}
-  .view{height:calc(100vh - 58px - 50px)}
+  .view{height:calc(100vh - 58px)}
   .book-side{position:absolute;left:0;top:58px;bottom:0;box-shadow:var(--shadow)}
   .book-stage{padding:14px 30px}
   .book{height:100%;width:100%}
@@ -625,7 +635,7 @@ button{cursor:pointer}
     border:0;background:transparent;color:var(--ink-3);font-size:10.5px;font-weight:600;padding:4px 0;transition:.15s;
   }
   .bn-item.active{color:var(--brand)}
-  .view{height:calc(100vh - 58px - 62px - 48px)}
+  .view{height:calc(100vh - 58px - 62px)}
   .drawer{bottom:62px}
   .toast{bottom:80px}
   .settings-panel{bottom:62px}
@@ -751,10 +761,11 @@ body.two-col .toc-drawer.collapsed ~ .reader #readerMenuBtn{color:var(--brand)}
 .license-meta{opacity:.8;margin-top:1px !important}
 /* 手机端：底部导航在上方，页脚下移避让 */
 @media(max-width:760px){
-  .license-foot{padding:9px 16px 10px;font-size:10px}
-  /* 手机端页脚排在底部导航之上 */
-  .license-foot{margin-bottom:62px}
+  .license-foot{padding:9px 16px 10px;font-size:10px;margin-bottom:62px}
 }
 /* 两栏模式下页脚横跨全宽，正文底部留出空间 */
 body.two-col .reader-page{padding-bottom:104px}
 body:not(.two-col) .reader-page{padding-bottom:100px}
+
+/* 空结果提示 */
+.empty-hint{font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.7;max-width:420px}

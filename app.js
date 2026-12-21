@@ -574,6 +574,18 @@
   bindChipGroup('#fCost', filters.costs);
   bindChipGroup('#fTrait', filters.traits);
 
+  // 把筛选栏的视觉状态与 filters 数据同步（供"点击标签取消条件"后调用）
+  function syncChipUI() {
+    $$('#fGrade .chip').forEach(b => b.classList.toggle('active', filters.grades.has(b.dataset.val)));
+    $$('#fCost .chip').forEach(b => b.classList.toggle('active', filters.costs.has(b.dataset.val)));
+    $$('#fTrait .chip').forEach(b => b.classList.toggle('active', filters.traits.has(b.dataset.val)));
+    const mine = { fav: filters.onlyFav, note: filters.onlyNote, like: filters.onlyLike };
+    $$('#fMine .chip').forEach(b => b.classList.toggle('active', !!mine[b.dataset.val]));
+    if ($('#fTopic')) $('#fTopic').value = filters.topic;
+    if ($('#searchInput') && filters.q !== $('#searchInput').value) $('#searchInput').value = filters.q;
+  }
+  window.__bookSyncChipUI = syncChipUI;
+
   $('#fTopic').addEventListener('change', (e) => { filters.topic = e.target.value; renderResults(); });
   $('#sortSelect').addEventListener('change', (e) => { filters.sort = e.target.value; renderResults(); });
   $('#searchInput').addEventListener('input', (e) => {
@@ -676,16 +688,52 @@
     $('#resultCount').textContent = list.length;
     $('#cards').innerHTML = list.map(cardHTML).join('');
     $('#emptyState').classList.toggle('hidden', list.length > 0);
+    // 空结果时说明原因，避免用户以为搜索坏了
+    const emptyHint = $('#emptyHint');
+    if (emptyHint) {
+      const active = [];
+      if (filters.q) active.push('关键词「' + filters.q + '」');
+      if (filters.onlyFav) active.push('只看收藏');
+      if (filters.onlyLike) active.push('只看点赞');
+      if (filters.onlyNote) active.push('有我备注');
+      if (filters.grades.size) active.push('证据等级');
+      if (filters.costs.size) active.push('花费类型');
+      if (filters.traits.size) active.push('特性');
+      if (filters.topic !== '') active.push('章节');
+      emptyHint.textContent = active.length
+        ? '当前生效的条件：' + active.join(' + ') + '。去掉其中一两个也许就有结果了。'
+        : '换个关键词试试。';
+    }
     // 激活筛选标签
     const af = [];
     if (filters.topic !== '') af.push(chapters[+filters.topic] ? stripLeadingNo(chapters[+filters.topic].title) : '');
-    filters.grades.forEach(g => af.push(g + ' 级'));
+    // 记录每个条件对应的清除动作，点击标签即可单独取消
+    const clears = [];
+    if (filters.topic !== '') {
+      const t = chapters[+filters.topic] ? stripLeadingNo(chapters[+filters.topic].title) : '';
+      af.push(t); clears.push(() => { filters.topic = ''; });
+    }
+    filters.grades.forEach(g => { af.push(g + ' 级'); clears.push(() => filters.grades.delete(g)); });
     const costNames = { free:'不花钱', low:'少花钱', more:'要花钱' };
-    filters.costs.forEach(c => af.push(costNames[c]));
+    filters.costs.forEach(c => { af.push(costNames[c]); clears.push(() => filters.costs.delete(c)); });
     const traitNames = { noeffort:'无需毅力', notime:'不费时间', effort:'需要坚持' };
-    filters.traits.forEach(t => af.push(traitNames[t]));
-    if (filters.q) af.push('“' + filters.q + '”');
-    $('#activeFilters').innerHTML = af.map(a => `<span class="af-tag">${esc(a)}</span>`).join('');
+    filters.traits.forEach(t => { af.push(traitNames[t]); clears.push(() => filters.traits.delete(t)); });
+    if (filters.q) { af.push('“' + filters.q + '”'); clears.push(() => { filters.q = ''; $('#searchInput').value = ''; }); }
+    if (filters.onlyFav) { af.push('★ 只看收藏'); clears.push(() => { filters.onlyFav = false; }); }
+    if (filters.onlyLike) { af.push('👍 只看点赞'); clears.push(() => { filters.onlyLike = false; }); }
+    if (filters.onlyNote) { af.push('✎ 有我备注'); clears.push(() => { filters.onlyNote = false; }); }
+
+    $('#activeFilters').innerHTML = af.map((a, i) =>
+      `<span class="af-tag" data-af-idx="${i}" title="点击取消这一项">${esc(a)} ×</span>`).join('');
+    $$('#activeFilters .af-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        const fn = clears[+tag.dataset.afIdx];
+        if (!fn) return;
+        fn();
+        syncChipUI();
+        renderResults();
+      });
+    });
     $$('.card').forEach((n) => n.addEventListener('click', () => openDetailByKey(n.dataset.key)));
   }
 

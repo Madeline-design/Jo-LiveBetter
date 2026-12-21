@@ -26,3 +26,6 @@ tmp/
 node_modules/
 dist/
 build/
+
+# WorkBuddy 预览面板生成的内部元数据
+*.miora

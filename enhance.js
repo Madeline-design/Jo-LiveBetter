@@ -277,6 +277,8 @@
     if (favChip) favChip.classList.add('active');
     if (noteChip) noteChip.classList.remove('active');
     if (likeChip) likeChip.classList.remove('active');
+    // 同步其余筛选 chip 的视觉状态，避免残留上次的高亮
+    if (window.__bookSyncChipUI) window.__bookSyncChipUI();
     $('#searchInput').value = '';
     B.filters.q = '';
   }
