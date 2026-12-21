@@ -254,7 +254,7 @@
     });
     el.querySelectorAll('[data-open]').forEach((n) => {
       n.addEventListener('click', (e) => {
-        if (e.target.closest('[data-fav],[data-note]')) return;
+        if (e.target.closest('[data-fav],[data-note],[data-like]')) return;
         openDetailByKey(n.dataset.open);
       });
     });
